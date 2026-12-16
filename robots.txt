@@ -4,3 +4,5 @@ Disallow: /docs/
 Disallow: /scripts/
 
 Sitemap: https://sanggalab.com/sitemap.xml
+
+#DaumWebMasterTool:b7a7a439519f39c7fa3a0d853d80b5b73f8b658c0356e7369089d5c04d039742:q1NETlRFWibVKaVco+1Bow==
