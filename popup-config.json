@@ -2,17 +2,17 @@
   "enabled": true,
   "delayMs": 1200,
   "dismissDays": 1,
-  "version": 20261227,
+  "version": 2026122702,
   "heading": "이번 주 추천·급매",
   "brand": "로데오부동산 · 화정 상가",
   "items": [
     {
-      "id": "19",
+      "id": "23",
       "badge": "추천",
-      "title": "화정역 3번 출구 바로 앞, 철거 완료로 즉시 입점",
-      "cond": "1층 14평 · 보 5,000 / 월 300 · 무권리",
-      "tag": "즉시 입점",
-      "url": "https://maemul.sanggalab.com/?open=19#listings"
+      "title": "로데오 메인 1층 대형 무권리, 실 49평",
+      "cond": "1층 49평 · 보 2억 / 월 850 · 무권리",
+      "tag": "대형 무권리",
+      "url": "https://maemul.sanggalab.com/?open=23#listings"
     },
     {
       "id": "27",
