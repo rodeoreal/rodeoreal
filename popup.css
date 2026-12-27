@@ -1,0 +1,304 @@
+/*!
+ * rodeo-popup.css — 로데오부동산 추천·급매 카드 팝업 (sanggalab.com / maemul.sanggalab.com 공용)
+ * 모든 규칙은 #rodeo-popup 안으로 한정되어 기존 사이트 스타일에 영향을 주지 않습니다.
+ * 색은 두 사이트의 기존 토큰(딥 네이비 #15181D, 골드 #C9A052, 종이빛 #FAF8F3, 급매 적색 #A8321F)을 그대로 씁니다.
+ */
+
+#rodeo-popup {
+  --rp-navy: #15181D;
+  --rp-ink: #17191E;
+  --rp-ink2: #4A4C52;
+  --rp-muted: #5D5F66;
+  --rp-note: #85878D;
+  --rp-line: #ECE8DE;
+  --rp-line2: #E4DFD4;
+  --rp-gold: #C9A052;
+  --rp-gold-soft: #E3C98F;
+  --rp-gold-ink: #7A5716;
+  --rp-paper: #FAF8F3;
+  --rp-red: #A8321F;
+  --rp-body: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --rp-serif: 'Noto Serif KR', 'Pretendard', serif;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  font-family: var(--rp-body);
+  color: var(--rp-ink);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  -webkit-font-smoothing: antialiased;
+}
+#rodeo-popup[hidden] { display: none; }
+#rodeo-popup *,
+#rodeo-popup *::before,
+#rodeo-popup *::after { box-sizing: border-box; }
+#rodeo-popup.is-open { opacity: 1; }
+
+/* 배경: 화면 전체를 어둡게 덮지 않고, 카드 뒤쪽 아래만 옅게 눌러 준다 (누르면 닫힘) */
+#rodeo-popup .rp-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: linear-gradient(to top, rgba(10, 12, 16, 0.5) 0%, rgba(10, 12, 16, 0.2) 34%, rgba(10, 12, 16, 0) 62%);
+}
+
+/* 카드: 모바일·태블릿은 하단 시트, PC는 우측 하단 카드 */
+#rodeo-popup .rp-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin: 0 auto;
+  max-width: 520px;
+  pointer-events: auto;
+  background: #FFFFFF;
+  border: 1px solid rgba(228, 223, 212, 0.9);
+  border-radius: 18px;
+  padding: 16px 14px 8px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(14, 16, 19, 0.26), 0 2px 6px rgba(14, 16, 19, 0.1);
+  transform: translateY(18px);
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#rodeo-popup.is-open .rp-card { transform: translateY(0); }
+#rodeo-popup .rp-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rp-gold) 0%, var(--rp-gold-soft) 42%, rgba(201, 160, 82, 0) 100%);
+}
+#rodeo-popup .rp-card:focus { outline: none; }
+
+/* 머리말 */
+#rodeo-popup .rp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 10px 4px;
+}
+#rodeo-popup .rp-brand {
+  margin: 0 0 1px 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--rp-gold-ink);
+  line-height: 1.4;
+}
+#rodeo-popup .rp-heading {
+  margin: 0;
+  font-family: var(--rp-serif);
+  font-size: 18.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--rp-navy);
+}
+#rodeo-popup .rp-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -10px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rp-ink2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#rodeo-popup .rp-close:hover { background: #F2EFE7; color: var(--rp-ink); }
+#rodeo-popup .rp-close:focus-visible { outline: 2px solid var(--rp-gold); outline-offset: 1px; }
+#rodeo-popup .rp-close svg { width: 18px; height: 18px; display: block; }
+
+/* 매물 항목 */
+#rodeo-popup .rp-list { display: grid; gap: 8px; }
+#rodeo-popup .rp-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--rp-paper);
+  border: 1px solid var(--rp-line);
+  border-radius: 14px;
+  padding: 11px 12px 12px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#rodeo-popup .rp-item:hover,
+#rodeo-popup .rp-item:focus-visible {
+  background: #FFFFFF;
+  border-color: var(--rp-gold);
+  box-shadow: 0 4px 14px rgba(201, 160, 82, 0.16);
+}
+#rodeo-popup .rp-item:focus-visible { outline: 2px solid var(--rp-gold); outline-offset: 1px; }
+#rodeo-popup .rp-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  min-height: 22px;
+}
+#rodeo-popup .rp-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+#rodeo-popup .rp-badge--urgent { background: var(--rp-red); color: #FFFFFF; }
+#rodeo-popup .rp-badge--rec { background: var(--rp-navy); color: #F3D79B; }
+#rodeo-popup .rp-badge--default { background: var(--rp-navy); color: #FFFFFF; }
+#rodeo-popup .rp-tag {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--rp-line2);
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: var(--rp-ink2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#rodeo-popup .rp-more {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rp-gold-ink);
+  white-space: nowrap;
+}
+#rodeo-popup .rp-more svg { width: 14px; height: 14px; display: block; }
+#rodeo-popup .rp-title {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.38;
+  color: var(--rp-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#rodeo-popup .rp-cond {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--rp-ink2);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#rodeo-popup .rp-cond b { font-weight: 700; color: var(--rp-navy); }
+
+/* 바닥: 오늘 하루 보지 않기 */
+#rodeo-popup .rp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 2px;
+  border-top: 1px solid var(--rp-line);
+}
+#rodeo-popup .rp-dayoff {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-left: -4px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rp-muted);
+  font-family: var(--rp-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#rodeo-popup .rp-dayoff:hover { color: var(--rp-ink); }
+#rodeo-popup .rp-dayoff:focus-visible { outline: 2px solid var(--rp-gold); outline-offset: 1px; }
+#rodeo-popup .rp-dayoff svg { width: 16px; height: 16px; display: block; flex: none; }
+#rodeo-popup .rp-note {
+  display: none; /* 모바일에서는 숨김: 화면 오른쪽 아래에 뜨는 Netlify 배지와 겹치지 않게 */
+  font-size: 11.5px;
+  color: var(--rp-note);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* 아주 좁은 화면 */
+@media (max-width: 359px) {
+  #rodeo-popup .rp-card { left: 8px; right: 8px; bottom: 8px; padding: 14px 12px 6px; }
+  #rodeo-popup .rp-title { font-size: 15px; }
+}
+
+/* PC: 우측 하단 카드 — 히어로 문구(왼쪽)를 가리지 않게 화면 오른쪽 아래 모서리에 붙인다.
+   기준 너비 1024px: 그 아래(태블릿·작은 화면)는 모바일과 같은 하단 카드형을 그대로 쓴다.
+   PC에서도 여는 움직임은 기본 규칙(translateY)을 그대로 쓰므로 transform 재정의가 없다. */
+@media (min-width: 1024px) {
+  /* 배경은 화면 전체를 어둡게 하지 않고, 카드 뒤 오른쪽 아래 모서리만 옅게 눌러 준다 (누르면 닫힘) */
+  #rodeo-popup .rp-backdrop {
+    background: radial-gradient(ellipse 560px 480px at calc(100% - 24px) 100%, rgba(10, 12, 16, 0.42) 0%, rgba(10, 12, 16, 0.18) 52%, rgba(10, 12, 16, 0) 100%);
+  }
+  #rodeo-popup .rp-card {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: clamp(360px, 36vw, 440px); /* 화면이 1222px보다 넓으면 440px, 그보다 좁은 데스크톱은 조금 줄여 히어로 문구를 비켜 간다 */
+    max-width: calc(100vw - 48px);
+    padding: 18px 16px 8px;
+    border-radius: 20px;
+  }
+  /* maemul(Netlify 무료)은 오른쪽 아래에 'Powered by Netlify' 배지가 고정으로 떠 있고,
+     첫 화면 히어로 맨 아래에 바로가기 타일 줄이 있다. 배지와 타일 줄 위로 카드를 올려
+     둘 다 가리지 않게 한다 (popup.js가 배지가 있을 때만 이 클래스를 붙임) */
+  #rodeo-popup.rp-has-netlify-badge .rp-card { bottom: 124px; }
+  #rodeo-popup .rp-head { padding: 2px 4px 10px 4px; }
+  #rodeo-popup .rp-heading { font-size: 19px; }
+  #rodeo-popup .rp-brand { font-size: 12px; }
+  #rodeo-popup .rp-item { padding: 12px 14px 13px; }
+  #rodeo-popup .rp-item-top { margin-bottom: 6px; }
+  #rodeo-popup .rp-title { font-size: 16px; }
+  #rodeo-popup .rp-cond { font-size: 14px; }
+  #rodeo-popup .rp-foot { margin-top: 8px; }
+  #rodeo-popup .rp-note { display: inline-block; }
+  #rodeo-popup .rp-close { margin: -8px -6px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rodeo-popup,
+  #rodeo-popup .rp-card { transition: none; }
+  #rodeo-popup .rp-card { transform: none; }
+}

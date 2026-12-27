@@ -57,6 +57,7 @@ details summary{cursor:pointer;list-style:none;position:relative;padding-right:3
   .mbar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:4px;text-decoration:none;font:700 15px "Pretendard",system-ui,sans-serif}
 }
 </style>
+<link rel="stylesheet" href="/popup.css">
 </head>
 <body>
 <div class="page" style=" color: #17191e; background: #f7f5f0; line-height: 1.6; word-break: keep-all">
@@ -338,5 +339,6 @@ document.addEventListener("click", function (e) {
   try { wcs.trans({ type: "lead" }); } catch (err) {}
 }, true);
 </script>
+<script src="/popup.js" data-config="/popup-config.json" defer></script>
 </body>
 </html>
